@@ -15,7 +15,47 @@ Krishi Brain is a production-ready, mobile-first, voice-first AI agriculture pla
 
 ## System Architecture
 
-### High-Level Architecture Diagram
+## System Diagrams
+
+### 1. High-Level Architecture Diagram
+
+**Purpose**: Shows technical components, services, and data flow
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        KRISHI BRAIN PLATFORM                    │
+├─────────────────────────────────────────────────────────────────┤
+│                     PRESENTATION LAYER                          │
+├─────────────────┬───────CE LAYER                                │
+├─────────────────┬─────────────────┬─────────────────────────────┤
+│Amazon Transcribe│  AWS Bedrock    │      Amazon Polly           │
+│ (Speech-to-Text)│(AI Reasoning)   │    (Text-to-Speech)         │
+├─────────────────┴─────────────────┴─────────────────────────────┤
+│                    BUSINESS LOGIC LAYER                         │
+├─────────────────┬─────────────────┬─────────────────────────────┤
+│Decision Engine  │ Recommendation  │    Lifecycle Tracking       │
+│(Rules+Stats)    │    Service      │       Service               │
+├─────────────────┴─────────────────┴─────────────────────────────┤
+│                     DATA ACCESS LAYER                           │
+├─────────────────┬─────────────────┬─────────────────────────────┤
+│  User Service   │  Price Provider │    Weather Service          │
+│                 │   Interface     │                             │
+├─────────────────┴─────────────────┴─────────────────────────────┤
+│                    EXTERNAL APIS                                │
+├─────────────────┬─────────────────┬─────────────────────────────┤
+│Weather APIs     │  Price APIs     │  Government Data            │
+│Visual Crossing  │ ManufacMagnet   │  ICAR Crop Calendars        │
+│Tomorrow.io      │ AgriBazaar      │  Agro-climatic Zones        │
+│Meteostat        │ NCDEX           │                             │
+```
+
+## System Diagrams
+
+### 1. Architecture Diagram (Technical Infrastructure)
+
+**Purpose**: Shows system components, their relationships, and technical infrastructure  
+**Audience**: Developers, architects, DevOps teams  
+**Focus**: Technical implementation, data flow, services, databases, APIs
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -48,6 +88,337 @@ Krishi Brain is a production-ready, mobile-first, voice-first AI agriculture pla
 │Tomorrow.io      │ AgriBazaar      │  Agro-climatic Zones        │
 │Meteostat        │ NCDEX           │                             │
 └─────────────────┴─────────────────┴─────────────────────────────┘
+```
+
+### 2. Process Flow Diagrams (Business Logic)
+
+**Purpose**: Shows business processes and user journeys step-by-step  
+**Audience**: Product managers, business analysts, stakeholders  
+**Focus**: User actions, decision points, business logic flow
+
+#### 2.1 Farmer Crop Recommendation Flow
+
+```
+[Farmer Opens App] 
+        ↓
+[Voice: "Hey Krishi, what should I grow?"]
+        ↓
+[Amazon Transcribe] → [Intent: Get Recommendation]
+        ↓
+[Collect Missing Data]
+├─ Land Size? → [Voice Input] → [Transcribe]
+├─ Budget? → [Voice Input] → [Transcribe] 
+├─ Irrigation? → [Voice Input] → [Transcribe]
+└─ Location → [GPS/Voice Input]
+        ↓
+[Decision Engine Processing]
+├─ Fetch Weather Data → [Visual Crossing API]
+├─ Fetch Price Data → [ManufacMagnet API]
+├─ Get Agro-climatic Data → [Government DB]
+└─ Apply Farmer Profile → [User Database]
+        ↓
+[Generate Structured Recommendation]
+├─ Crop Viability Filter
+├─ Profit Calculator  
+├─ Risk Assessment
+└─ Ranking Algorithm
+        ↓
+[AWS Bedrock AI Reasoning]
+├─ Convert to Natural Language
+├─ Translate to Local Language
+└─ Optimize for Voice Delivery
+        ↓
+[Amazon Polly Text-to-Speech]
+        ↓
+[Deliver Audio + Visual Cards]
+        ↓
+[Follow-up Questions?]
+├─ "Why not sugarcane?" → [Process Question]
+├─ "Show me storage options" → [Storage Flow]
+└─ "Log my expenses" → [Expense Flow]
+```
+
+#### 2.2 Buyer Market Intelligence Flow
+
+```
+[Buyer Logs In] → [Role: Buyer/Trader]
+        ↓
+[Dashboard Loading]
+├─ Regional Supply Data
+├─ Price Trends
+└─ Market Forecasts
+        ↓
+[Buyer Actions]
+├─ [View Supply Heatmap]
+│   ├─ Select Region → [Show Crop Availability]
+│   ├─ Filter by Crop → [Show Regional Distribution]  
+│   └─ View Risk Factors → [Weather/Market Risks]
+│
+├─ [Publish Buying Intent]
+│   ├─ Crop Type → [Dropdown Selection]
+│   ├─ Quantity → [Input Field]
+│   ├─ Price Range → [Slider Input]
+│   ├─ Timeline → [Date Picker]
+│   └─ Location → [Map Selection]
+│   
+└─ [Connect with Farmers]
+    ├─ View Aggregated Supply → [No Individual Data]
+    ├─ Send Connection Request → [Platform Mediated]
+    └─ Negotiate Terms → [In-App Messaging]
+```
+
+#### 2.3 Storage Provider Service Flow
+
+```
+[Storage Provider Registration]
+        ↓
+[Facility Details Input]
+├─ Storage Type → [Cold/Dry Selection]
+├─ Capacity → [Numeric Input]
+├─ Location → [GPS/Address]
+├─ Pricing → [Rate per Unit]
+└─ Availability → [Calendar Setup]
+        ↓
+[Admin Approval Process]
+├─ Document Verification
+├─ Facility Inspection
+└─ Approval/Rejection
+        ↓
+[Live on Platform]
+        ↓
+[Farmer Discovery]
+├─ Location-based Search
+├─ Capacity Matching
+└─ Price Comparison
+        ↓
+[Booking Process]
+├─ Farmer Selects Storage
+├─ Booking Request
+├─ Provider Confirmation
+└─ Payment Processing
+        ↓
+[Utilization Tracking]
+├─ Capacity Monitoring
+├─ Revenue Tracking
+└─ Performance Analytics
+```
+
+### 3. Wireframes and User Interface Mockups
+
+**Purpose**: Shows user interface layout and visual design  
+**Audience**: Designers, developers, users for feedback  
+**Focus**: Screen layouts, navigation, visual elements, user interactions
+
+#### 3.1 Farmer Mobile App Wireframes
+
+**Home Screen (Voice-First)**
+```
+┌─────────────────────────────────┐
+│ ☰  Krishi Brain        🔊 हिंदी │
+├─────────────────────────────────┤
+│                                 │
+│     🎤 "Hey Krishi..."          │
+│    [TAP TO SPEAK]               │
+│                                 │
+├─────────────────────────────────┤
+│ Quick Actions:                  │
+│                                 │
+│ [🌾 Get Recommendations]        │
+│                                 │
+│ [💰 Log Expenses]               │
+│                                 │
+│ [🏪 Find Storage]               │
+│                                 │
+│ [🚚 Find Buyers]                │
+│                                 │
+├─────────────────────────────────┤
+│ My Current Crops:               │
+│ 🌽 Maize - Day 45              │
+│ 🌾 Wheat - Harvest Ready       │
+└─────────────────────────────────┘
+```
+
+**Crop Recommendation Screen**
+```
+┌─────────────────────────────────┐
+│ ← Recommendations      🔊 Play  │
+├─────────────────────────────────┤
+│ 🌽 MAIZE (Recommended)          │
+│ ⭐⭐⭐⭐⭐ Best Choice          │
+│                                 │
+│ Expected Profit: ₹45,000-55,000 │
+│ Risk Level: 🟢 Low              │
+│ Sowing: Next 2 weeks            │
+│                                 │
+│ [🔊 Why Maize?] [📊 Details]    │
+├─────────────────────────────────┤
+│ Other Options:                  │
+│                                 │
+│ 🌾 WHEAT                        │
+│ ⭐⭐⭐⭐ Good Choice             │
+│ Profit: ₹35,000-42,000          │
+│ Risk: 🟡 Medium                 │
+│                                 │
+│ 🌿 SUGARCANE                    │
+│ ⭐⭐⭐ Risky                    │
+│ Profit: ₹60,000-80,000          │
+│ Risk: 🔴 High                   │
+│ [🔊 Why Not?]                   │
+└─────────────────────────────────┘
+```
+
+**Voice Interaction Screen**
+```
+┌─────────────────────────────────┐
+│ 🎤 Listening...                 │
+├─────────────────────────────────┤
+│                                 │
+│     ●●●●●●●●●●                  │
+│   Audio Waveform Animation      │
+│                                 │
+│ "मुझे गेहूं क्यों नहीं उगाना      │
+│  चाहिए?"                       │
+│                                 │
+│ (Why shouldn't I grow wheat?)   │
+│                                 │
+├─────────────────────────────────┤
+│ 🔊 Krishi is thinking...        │
+│                                 │
+│ [⏹ Stop] [🔄 Repeat Question]   │
+└─────────────────────────────────┘
+```
+
+#### 3.2 Buyer Web Portal Wireframes
+
+**Buyer Dashboard**
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Krishi Brain - Buyer Portal                    Profile ▼       │
+├─────────────────────────────────────────────────────────────────┤
+│ Market Overview                                                 │
+│                                                                 │
+│ ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐    │
+│ │ Total Supply    │ │ Active Farmers  │ │ Avg Price       │    │
+│ │ 2.5M Tonnes     │ │ 15,420         │ │ ₹2,850/quintal  │    │
+│ └─────────────────┘ └─────────────────┘ └─────────────────┘    │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ Regional Supply Heatmap                                         │
+│                                                                 │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │        🗺️ India Map with Color-coded Regions               │ │
+│ │                                                             │ │
+│ │ Punjab: 🟢 High Supply (Wheat, Rice)                       │ │
+│ │ Maharashtra: 🟡 Medium Supply (Cotton, Sugarcane)          │ │
+│ │ Karnataka: 🟠 Low Supply (Maize, Pulses)                   │ │
+│ │                                                             │ │
+│ │ Legend: 🟢 High 🟡 Medium 🟠 Low 🔴 Very Low              │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ Price Trends                          My Buying Intents        │
+│                                                                 │
+│ ┌─────────────────────────────────┐   ┌─────────────────────┐   │
+│ │ 📈 Wheat Price Chart            │   │ Wheat - 500 tonnes  │   │
+│ │                                 │   │ ₹2,800-3,000       │   │
+│ │ ₹3000 ┌─┐                       │   │ Status: Active      │   │
+│ │       │ │ ┌─┐                   │   │                     │   │
+│ │ ₹2800 └─┘ │ │ ┌─┐               │   │ Rice - 1000 tonnes  │   │
+│ │           └─┘ │ │               │   │ ₹3,200-3,500       │   │
+│ │ ₹2600         └─┘               │   │ Status: Pending     │   │
+│ │   Jan Feb Mar Apr               │   │                     │   │
+│ └─────────────────────────────────┘   │ [+ Add New Intent]  │   │
+│                                       └─────────────────────┘   │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+#### 3.3 Storage Provider Portal Wireframes
+
+**Storage Management Dashboard**
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Storage Provider Dashboard                      Settings ⚙️     │
+├─────────────────────────────────────────────────────────────────┤
+│ My Facilities                                                   │
+│                                                                 │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ 🏪 Cold Storage Unit A - Pune                               │ │
+│ │ Capacity: 500 tonnes | Occupied: 320 tonnes (64%)          │ │
+│ │ Rate: ₹15/quintal/month | Revenue: ₹48,000/month           │ │
+│ │ [📅 View Calendar] [📊 Analytics] [✏️ Edit]                │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ 🏪 Dry Storage Unit B - Nashik                              │ │
+│ │ Capacity: 1000 tonnes | Occupied: 750 tonnes (75%)         │ │
+│ │ Rate: ₹8/quintal/month | Revenue: ₹60,000/month            │ │
+│ │ [📅 View Calendar] [📊 Analytics] [✏️ Edit]                │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ Booking Calendar                          Recent Bookings      │
+│                                                                 │
+│ ┌─────────────────────────────────────┐ ┌─────────────────────┐ │
+│ │     📅 April 2024                   │ │ Farmer: Ram Kumar   │ │
+│ │                                     │ │ Crop: Wheat         │ │
+│ │ S  M  T  W  T  F  S                 │ │ Quantity: 50 tonnes │ │
+│ │ 1  2  3  4  5  6  7                 │ │ Duration: 3 months  │ │
+│ │ 8  9 10 11 12 13 14                 │ │ Status: Confirmed   │ │
+│ │15 16 17 18 19 20 21                 │ │                     │ │
+│ │22 23 24 25 26 27 28                 │ │ Farmer: Sita Devi   │ │
+│ │29 30                                │ │ Crop: Rice          │ │
+│ │                                     │ │ Quantity: 25 tonnes │ │
+│ │ 🟢 Available 🟡 Partial 🔴 Full    │ │ Duration: 2 months  │ │
+│ └─────────────────────────────────────┘ │ Status: Pending     │ │
+│                                         └─────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+#### 3.4 Admin Monitoring Portal Wireframes
+
+**System Analytics Dashboard**
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Krishi Brain - Admin Portal                    Admin: Rajesh    │
+├─────────────────────────────────────────────────────────────────┤
+│ System Health                                                   │
+│                                                                 │
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │
+│ │ Active Users│ │ API Uptime  │ │ Avg Response│ │ Daily Recs  │ │
+│ │ 45,230      │ │ 99.8%       │ │ 2.3s        │ │ 12,450      │ │
+│ │ 📈 +5.2%    │ │ 🟢 Healthy  │ │ 🟡 OK       │ │ 📈 +8.1%    │ │
+│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘ │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ Pending Approvals                    AI Audit Trail             │
+│                                                                 │
+│ ┌─────────────────────────────────┐ ┌─────────────────────────┐ │
+│ │ 🏪 Storage Providers (3)        │ │ Recent AI Decisions     │ │
+│ │ • Cold Storage - Mumbai         │ │                         │ │
+│ │ • Dry Storage - Delhi           │ │ Farmer ID: F12345       │ │
+│ │ • Warehouse - Chennai           │ │ Query: Crop for 5 acres │ │
+│ │                                 │ │ Recommendation: Maize   │ │
+│ │ 🚚 Buyers (2)                   │ │ Confidence: 87%         │ │
+│ │ • Mandi Trader - Punjab         │ │ Risk Factors: Weather   │ │
+│ │ • Food Processor - Karnataka    │ │ Explanation: Generated  │ │
+│ │                                 │ │                         │ │
+│ │ [Review All]                    │ │ [View Full Audit]       │ │
+│ └─────────────────────────────────┘ └─────────────────────────┘ │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────┤
+│ Usage Analytics                                                 │
+│                                                                 │
+│ ┌─────────────────────────────────────────────────────────────┐ │
+│ │ 📊 Voice Queries by Language                                │ │
+│ │                                                             │ │
+│ │ Hindi:     ████████████████████████████████████ 65%        │ │
+│ │ Telugu:    ████████████████████ 15%                        │ │
+│ │ Tamil:     ████████████ 8%                                 │ │
+│ │ Bengali:   ████████ 6%                                     │ │
+│ │ Marathi:   ████ 3%                                         │ │
+│ │ Others:    ██ 3%                                           │ │
+│ └─────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
 ## Detailed Component Design
